@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Gestor de Tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>📋 TaskFlow - Mi Gestor de Tareas</h1>
+
+    <!-- Formulario para agregar tareas (Paso 3: Eventos y DOM) -->
+    <div class="contenedor-formulario">
+        <h2>Agregar Nueva Tarea</h2>
+        <form id="formulario-tarea">
+            <input type="text" id="input-descripcion" placeholder="Escribe una tarea..." required>
+            
+            <!-- Campo para fecha limite (Paso 4: Contador regresivo) -->
+            <label for="input-fecha">Fecha límite (opcional):</label>
+            <input type="date" id="input-fecha">
+            
+            <button type="submit" id="btn-agregar">Agregar Tarea</button>
+        </form>
+    </div>
+
+    <!-- Notificacion que aparece cuando se agrega una tarea (Paso 4: Asincronia) -->
+    <div id="notificacion" class="notificacion oculto">
+        ✅ ¡Tarea agregada correctamente!
+    </div>
+
+    <!-- Filtros para las tareas -->
+    <div class="contenedor-filtros">
+        <button class="btn-filtro activo" data-filtro="todas">Todas</button>
+        <button class="btn-filtro" data-filtro="pendiente">Pendientes</button>
+        <button class="btn-filtro" data-filtro="completada">Completadas</button>
+    </div>
+
+    <!-- Aqui se muestran las tareas (se agregan con JavaScript) -->
+    <div id="lista-tareas" class="lista-tareas">
+        <!-- Las tareas se van a cargar aqui dinamicamente -->
+    </div>
+
+    <!-- Botones para guardar y cargar desde API (Paso 5) -->
+    <div class="contenedor-api">
+        <button id="btn-guardar-api">💾 Guardar en API</button>
+        <button id="btn-cargar-api">📥 Cargar desde API</button>
+        <button id="btn-guardar-local">💾 Guardar en localStorage</button>
+        <button id="btn-cargar-local">📥 Cargar desde localStorage</button>
+    </div>
+
+    <!-- Mensaje para mostrar errores o info de la API -->
+    <div id="mensaje-api" class="mensaje-api oculto"></div>
+
+    <!-- Archivos JavaScript -->
+    <script src="clases.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
